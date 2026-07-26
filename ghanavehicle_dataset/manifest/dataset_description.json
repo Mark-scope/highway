@@ -1,0 +1,9 @@
+{
+  "description": "Ghanaian vehicle images for traffic monitoring",
+  "ghana_specific": [
+    "trotto",
+    "okada",
+    "fusi"
+  ],
+  "note": "Focus on Ghana-specific vehicles"
+}

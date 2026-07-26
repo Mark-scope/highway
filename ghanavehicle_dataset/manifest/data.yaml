@@ -1,0 +1,19 @@
+# Ghanaian Vehicle Dataset Configuration
+nc: 8
+names: [
+  "car",
+  "motorcycle",
+  "trotto",
+  "bus",
+  "pickup",
+  "truck",
+  "tanker",
+]
+
+train: images
+test: images
+val: images
+
+imgsz: 640
+batch: 16
+cache: false

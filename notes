@@ -1,0 +1,16 @@
+activate virtual env: venv\Scripts\activate
+
+# Check if Mosquitto is running
+Get-Service mosquitto -ErrorAction SilentlyContinue
+
+# Start it:
+net start mosquitto
+
+# Terminal 1
+python main.py
+
+# Terminal 2
+python mqtt_firebase_bridge.py
+
+# document ID
+2JTTcwQIkKzDnlFbnVNz

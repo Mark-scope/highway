@@ -1,0 +1,13 @@
+
+.venv/
+__pycache__/
+*.pycs
+firebase-key.json
+firebase-key11.json
+data/merged/
+data/datasets/
+data/archive/
+data/Region-Specific African Road Obstacle Dataset for Autonomous Driving and ADAS/
+ghana_plate_frames/
+*.pt
+
