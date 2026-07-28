@@ -1,8 +1,10 @@
 import os
+import sys
 import random
 import cv2
 import numpy as np
 
+HEADLESS = os.environ.get("HEADLESS", "0") == "1"
 DATASET = "data/merged"
 CLASSES = ["car", "motorcycle", "tricycle", "bus", "truck"]
 COLORS = [(0, 255, 0), (255, 0, 0), (0, 0, 255), (255, 255, 0), (255, 0, 255)]
@@ -47,11 +49,16 @@ def main():
                 continue
             lbl_path = os.path.join(lbl_dir, os.path.splitext(fname)[0] + ".txt")
             img, n = draw_boxes(img, lbl_path)
-            title = f"{split} | {fname} | {n} objects"
-            cv2.imshow(title, img)
-        print(f"{split}: showing {len(samples)} images. Press any key on each window to continue.")
-        cv2.waitKey(0)
-        cv2.destroyAllWindows()
+            if HEADLESS:
+                print(f"{split} | {fname} | {n} objects (HEADLESS)")
+            else:
+                cv2.imshow(f"{split} | {fname} | {n} objects", img)
+        if HEADLESS:
+            print(f"{split}: {len(samples)} images checked (HEADLESS mode)")
+        else:
+            print(f"{split}: showing {len(samples)} images. Press any key on each window to continue.")
+            cv2.waitKey(0)
+            cv2.destroyAllWindows()
 
 
 if __name__ == "__main__":

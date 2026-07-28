@@ -3,9 +3,7 @@ import cv2
 import csv
 from ultralytics import YOLO
 
-# Change to the absolute project directory
-os.chdir(r"C:\Users\ivan asimenu\Desktop\mark\project\highway")
-
+HEADLESS = os.environ.get("HEADLESS", "0") == "1"
 VIDEO_PATH = "../vids/capture_1.MOV"
 MODEL_PATH = "yolov8n.pt"
 OUTPUT_CSV = "detection_log.csv"

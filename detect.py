@@ -1,20 +1,21 @@
 
 
 
+import os
 from ultralytics import YOLO
 import cv2
 from collections import defaultdict
 
+HEADLESS = os.environ.get("HEADLESS", "0") == "1"
 VEHICLES = {2, 3, 5, 7}   # car, motorcycle, bus, truck
 
 model    = YOLO('yolov8n.pt')
 
-# track_history stores the centroid trail for each vehicle ID
-# e.g. track_history[4] = [(x1,y1), (x2,y2), (x3,y3), ...]
 track_history = defaultdict(list)
-current_speeds = {}   # stores latest speed per track_id
+current_speeds = {}
 
-cap = cv2.VideoCapture('C:\\Users\\ivan asimenu\\Desktop\\mark\\new\\tirial.MOV')  # 0 = webcam, or 'videos/test.mp4'
+VIDEO_SOURCE = "../vids/capture_1.MOV"
+cap = cv2.VideoCapture(VIDEO_SOURCE)
 
 while cap.isOpened():
     ret, frame = cap.read()
@@ -27,10 +28,10 @@ while cap.isOpened():
                           persist=True, verbose=False)
 
     if results[0].boxes.id is None:
-        # no vehicles tracked this frame — show frame and continue
-        cv2.imshow('Highway Detection', frame)
-        if cv2.waitKey(1) == ord('q'):
-            break
+        if not HEADLESS:
+            cv2.imshow('Highway Detection', frame)
+            if cv2.waitKey(1) == ord('q'):
+                break
         continue
 
     for box in results[0].boxes:
@@ -62,9 +63,11 @@ while cap.isOpened():
         # draw centroid dot
         cv2.circle(frame, (cx,cy), 4, (0,150,255), -1)
 
-    cv2.imshow('Highway Detection', frame)
-    if cv2.waitKey(1) == ord('q'):
-        break
+    if not HEADLESS:
+        cv2.imshow('Highway Detection', frame)
+        if cv2.waitKey(1) == ord('q'):
+            break
 
 cap.release()
-cv2.destroyAllWindows()
+if not HEADLESS:
+    cv2.destroyAllWindows()

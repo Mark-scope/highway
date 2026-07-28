@@ -24,15 +24,11 @@ LINE_B = 400   # pixels from top of frame
 
 
 # ── Real-world calibration ─────────────────────────────────────
-# This converts pixel distance to real-world metres.
-# PIXELS_BETWEEN_LINES: the pixel gap between your two lines
-# REAL_WORLD_METRES: the actual real-world distance that gap
-#                    represents — update this when you calibrate
-#                    using Method 1 (lane width = 3.3m) or
-#                    Method 3 (dash marking = 3.0m)
-PIXELS_BETWEEN_LINES = LINE_B - LINE_A        # 200 px currently
-REAL_WORLD_METRES    = 10.0                   # PLACEHOLDER — update after calibration
-SCALE                = REAL_WORLD_METRES / PIXELS_BETWEEN_LINES  # metres per pixel
+# Run calibrate.py to get the correct value:
+#   python calibrate.py ../vids/capture_1.MOV
+PIXELS_BETWEEN_LINES = LINE_B - LINE_A
+REAL_WORLD_METRES    = 14.7     # ← calibrate.py updates this automatically
+SCALE                = REAL_WORLD_METRES / PIXELS_BETWEEN_LINES
 
 
 # ── Vehicle class speed limits (Ghana LI 2180) ────────────────

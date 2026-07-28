@@ -19,6 +19,7 @@ display_queue = queue.Queue(maxsize=5)    # Thread 2 → Thread 3
 
 # ── Constants ─────────────────────────────────────────────────
 VEHICLES    = {2, 3, 5, 7}   # car, motorcycle, bus, truck
+HEADLESS    = os.environ.get("HEADLESS", "0") == "1"
 
 # ── Shared model and track history ────────────────────────────
 model         = YOLO('yolov8n.pt')
@@ -235,6 +236,9 @@ def analysis_thread():
 # =============================================================
 
 def display_thread():
+    if HEADLESS:
+        print("[Thread 3] Display disabled (HEADLESS mode)")
+        return
     print("[Thread 3] Display started — press Q to quit")
     while not shutdown_event.is_set():
         try:
@@ -309,6 +313,7 @@ if __name__ == "__main__":
     print(f" Limits per class: car=90, motorcycle=90, bus=80, truck=70 km/h")
     print("="*50)
 
+    display_label = " (HEADLESS: skipped)" if HEADLESS else ""
     t1 = threading.Thread(target=capture_thread,  args=(VIDEO_SOURCE,), daemon=True)
     t2 = threading.Thread(target=analysis_thread,                        daemon=True)
     t3 = threading.Thread(target=display_thread,                         daemon=True)
@@ -322,9 +327,9 @@ if __name__ == "__main__":
     # Wait for all threads to finish
     t1.join()
     print("[Main] Capture thread ended")
-    # The other threads will see shutdown_event and exit within ~0.5s
     for i, t in enumerate([t2, t3, t4], start=2):
         t.join(timeout=2.0)
         print(f"[Main] Thread {i} joined")
-    cv2.destroyAllWindows()
+    if not HEADLESS:
+        cv2.destroyAllWindows()
     print("[Main] Shutdown complete")

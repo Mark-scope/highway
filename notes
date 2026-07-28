@@ -1,16 +1,59 @@
-activate virtual env: venv\Scripts\activate
+╔══════════════════════════════════════════════════════╗
+║                QUICK REFERENCE                       ║
+╚══════════════════════════════════════════════════════╝
 
-# Check if Mosquitto is running
-Get-Service mosquitto -ErrorAction SilentlyContinue
 
-# Start it:
-net start mosquitto
+┌─ Windows ────────────────────────────────────────────┐
+│                                                       │
+│  Activate venv:  .venv\Scripts\Activate.ps1           │
+│                                                     │
+│  MQTT status:    Get-Service mosquitto               │
+│  Start MQTT:     net start mosquitto                 │
+│                                                       │
+│  Terminal 1:     python main.py                      │
+│  Terminal 2:     python mqtt_firebase_bridge.py      │
+│                                                       │
+│  Calibrate:      python calibrate.py ../vids/...     │
+│                                                       │
+└───────────────────────────────────────────────────────┘
 
-# Terminal 1
-python main.py
 
-# Terminal 2
-python mqtt_firebase_bridge.py
+┌─ Raspberry Pi 5 ────────────────────────────────────┐
+│                                                       │
+│  Activate venv:  source .venv/bin/activate            │
+│                                                     │
+│  MQTT status:    systemctl status mosquitto          │
+│  Start MQTT:     sudo systemctl start mosquitto      │
+│  Enable at boot: sudo systemctl enable mosquitto     │
+│                                                     │
+│  Run detection:  HEADLESS=1 python main.py           │
+│  Run bridge:     python mqtt_firebase_bridge.py      │
+│                                                     │
+│  Calibrate:      calibrate.py needs a display.       │
+│                  Set HEADLESS=0 and run on desktop.   │
+│                  Or run calibrate.py on Windows,      │
+│                  copy the REAL_WORLD_METRES to Pi.    │
+│                                                     │
+│  Setup:          bash setup_pi.sh                    │
+│                                                     │
+└───────────────────────────────────────────────────────┘
 
-# document ID
-2JTTcwQIkKzDnlFbnVNz
+
+┌─ Both Platforms ────────────────────────────────────┐
+│                                                       │
+│  doc ID:  2JTTcwQIkKzDnlFbnVNz                       │
+│                                                     │
+└───────────────────────────────────────────────────────┘
+
+
+┌─ Important ──────────────────────────────────────────┐
+│                                                       │
+│  HEADLESS env var controls display:                   │
+│    HEADLESS=1  → no GUI windows (Pi headless)         │
+│    (unset/0)   → normal display (Windows)             │
+│                                                       │
+│  Install Pi deps:  pip install -r requirements_pi.txt │
+│  Then torch from:  https://kumatea.github.io/         │
+│                       pytorch-aarch64/                │
+│                                                       │
+└───────────────────────────────────────────────────────┘
